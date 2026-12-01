@@ -1,0 +1,78 @@
+# ============================================================
+# BARKBORN — Archivos que no deben subirse a Git
+# ============================================================
+
+# --- Python: bytecode y caché ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# --- Python: empaquetado y distribución ---
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+sdist/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# --- Entornos virtuales ---
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# --- Herramientas de pruebas y cobertura ---
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+*.cover
+
+# --- Archivos de IDE y editores ---
+.vscode/
+.idea/
+*.iml
+*.ipr
+*.iws
+.spyderproject/
+.spyproject/
+*.sublime-project
+*.sublime-workspace
+
+# --- Sistema operativo ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Configuración local y secretos ---
+.env
+.env.*
+*.local
+
+# --- Logs y archivos temporales ---
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+
+# --- Artefactos locales del juego ---
+# (las carpetas assets/ y data/ sí se versionan)
+saves/
+*.save
