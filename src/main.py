@@ -4,12 +4,21 @@ import sys
 
 import pygame
 
-WINDOW_WIDTH = 800
-WINDOW_HEIGHT = 450
-WINDOW_SIZE = (WINDOW_WIDTH, WINDOW_HEIGHT)
-WINDOW_TITLE = "BARKBORN"
-FPS = 60
-BACKGROUND_COLOR = (0, 0, 0)
+from scenes.credits_scene import CreditsScene
+from scenes.game_scene import GameScene
+from scenes.help_scene import HelpScene
+from scenes.main_menu_scene import MainMenuScene
+from scenes.scene import SceneName
+from scenes.scene_manager import SceneManager
+from scenes.title_scene import TitleScene
+from ui import theme
+
+WINDOW_WIDTH = theme.WINDOW_WIDTH
+WINDOW_HEIGHT = theme.WINDOW_HEIGHT
+WINDOW_SIZE = theme.WINDOW_SIZE
+WINDOW_TITLE = theme.WINDOW_TITLE
+FPS = theme.FPS
+BACKGROUND_COLOR = theme.BACKGROUND_COLOR
 
 
 def create_window() -> pygame.Surface:
@@ -19,27 +28,42 @@ def create_window() -> pygame.Surface:
     return screen
 
 
-def process_events() -> bool:
+def create_scene_manager(screen: pygame.Surface) -> SceneManager:
+    """Compone el registro de escenas y crea el gestor."""
+    scenes = {
+        SceneName.TITLE: TitleScene(),
+        SceneName.MAIN_MENU: MainMenuScene(),
+        SceneName.HELP: HelpScene(),
+        SceneName.CREDITS: CreditsScene(),
+        SceneName.GAME: GameScene(),
+    }
+    return SceneManager(scenes, SceneName.TITLE, screen.get_size())
+
+
+def process_events(scene_manager: SceneManager) -> bool:
     """Procesa los eventos y devuelve False cuando se solicita cerrar."""
-    running = True
-
     for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            running = False
-
-    return running
+        if scene_manager.handle_event(event) is False:
+            return False
+    return True
 
 
 def run_game(screen: pygame.Surface) -> None:
     """Ejecuta el bucle principal hasta que se cierre la ventana."""
     clock = pygame.time.Clock()
+    scene_manager = create_scene_manager(screen)
     running = True
 
     while running:
-        running = process_events()
+        dt = clock.tick(FPS) / 1000.0
+        running = process_events(scene_manager)
+        if not running:
+            break
+
+        scene_manager.update(dt)
         screen.fill(BACKGROUND_COLOR)
+        scene_manager.draw(screen)
         pygame.display.flip()
-        clock.tick(FPS)
 
 
 def main() -> int:
@@ -50,7 +74,7 @@ def main() -> int:
         run_game(screen)
     except pygame.error as error:
         print(
-            f"BARKBORN: no se pudo inicializar la ventana: {error}",
+            f"BARKBORN: error de Pygame: {error}",
             file=sys.stderr,
         )
         return 1
