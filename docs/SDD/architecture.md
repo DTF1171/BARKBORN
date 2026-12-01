@@ -1,11 +1,11 @@
-# Arquitectura — Estructura inicial del proyecto
+# Arquitectura — Estructura del proyecto
 
 ## 1. Alcance
 
-Este documento registra la estructura inicial de BARKBORN y la responsabilidad
-prevista de cada directorio. En esta etapa **no existe código de juego**: las
-carpetas de `src/` solo contienen `.gitkeep` y los módulos se añadirán mediante
-especificaciones SDD.
+Este documento registra la estructura de BARKBORN y la responsabilidad prevista
+de cada directorio. Actualmente existe el arranque mínimo de Pygame
+(`src/main.py`, Spec 001 — Game Window); el resto de módulos se añadirá mediante
+especificaciones SDD. Todavía no existe código de gameplay.
 
 ## 2. Árbol del proyecto
 
@@ -18,7 +18,12 @@ BARKBORN/
 │       ├── architecture.md
 │       └── decisions.md
 ├── specs/
+│   └── 001-game-window/
+│       ├── spec.md
+│       ├── plan.md
+│       └── tasks.md
 ├── src/
+│   ├── main.py
 │   ├── entities/
 │   ├── scenes/
 │   ├── systems/
@@ -45,7 +50,7 @@ ese marcador en cada rama.
 | `docs/` | Documentación del proyecto: diseño del juego y proceso de desarrollo. |
 | `docs/SDD/` | Documentos del proceso SDD: requisitos, arquitectura y decisiones. |
 | `specs/` | Una carpeta por funcionalidad especificada antes de implementarla. |
-| `src/` | Código fuente del juego y, en el futuro, su punto de entrada. |
+| `src/` | Código fuente del juego; `main.py` es el punto de entrada actual. |
 | `src/entities/` | Objetos del mundo: protagonista, enemigos, proyectiles y elementos interactivos. |
 | `src/scenes/` | Escenas y estados del juego: menús, niveles y transiciones. |
 | `src/systems/` | Lógica transversal: entrada, física, colisiones, cámara, audio y guardado. |
@@ -68,16 +73,40 @@ ese marcador en cada rama.
 - `tests/` debe usar las interfaces públicas de `src/`, no detalles internos.
 
 Estas reglas son una guía inicial y podrán refinarse mediante una decisión de
-arquitectura cuando exista código real.
+arquitectura cuando se implemente el código de gameplay.
 
-## 5. Flujo previsto (no implementado)
+## 5. Flujo de ejecución
+
+### 5.1 Arranque implementado (Spec 001)
+
+```text
+main() -> pygame.init() -> create_window() -> run_game()
+       -> eventos -> fondo -> flip() -> tick(60) -> pygame.quit()
+```
+
+`src/main.py` crea una ventana estándar de 800 × 450 con título `BARKBORN`,
+mantiene el bucle hasta recibir `pygame.QUIT`, pinta un fondo liso, actualiza la
+pantalla y libera Pygame en `finally`. No se cargan recursos ni se procesa
+gameplay.
+
+### 5.2 Configuración de ejecución
+
+| Parámetro | Valor |
+| --- | --- |
+| Punto de entrada | `src/main.py` |
+| Resolución inicial | 800 × 450 píxeles |
+| Frecuencia objetivo | 60 FPS |
+| Modo de ventana | Ventana estándar |
+
+Estos valores están implementados en `src/main.py` y documentados por la
+especificación `001-game-window`. La integración con Pymunk y las escenas se
+harán en etapas posteriores, guiadas por especificaciones.
+
+### 5.3 Flujo de gameplay previsto (no implementado)
 
 ```text
 Bucle principal -> Escena activa -> Actualización de sistemas -> Renderizado
 ```
-
-El bucle, la ventana de Pygame y la integración con Pymunk se implementarán en
-etapas posteriores, guiados por especificaciones.
 
 ## 6. Convenciones de nombres
 
@@ -92,15 +121,18 @@ etapas posteriores, guiados por especificaciones.
 
 - Política de actualización de dependencias (las versiones actuales están
   fijadas en ADR-008 y ADR-009).
-- Resolución y modo de ventana.
-- Punto de entrada del juego.
 - Marco de pruebas (candidato: `pytest`, aún no declarado).
 - Formatos de recursos y de datos.
 - Estrategia de empaquetado y distribución.
 
 ## 8. Estado actual
 
-La estructura está creada. Los directorios que aún no tienen contenido propio
-(`specs/`, `src/`, `src/*`, `assets/`, `assets/*`, `data/` y `tests/`) contienen
-únicamente un `.gitkeep`. No hay archivos `.py`, código de gameplay, ventana de
-Pygame, físicas ni combate.
+La estructura está creada y el arranque mínimo está implementado. Existen
+`src/main.py` y `specs/001-game-window/` con `spec.md`, `plan.md` y `tasks.md`;
+la Spec 001 está cerrada como **Implementada**, con la prueba real de fallo de
+display (T-014) pendiente.
+
+Los directorios que aún no tienen contenido propio (`src/entities/`,
+`src/scenes/`, `src/systems/`, `src/ui/`, `assets/`, `assets/*`, `data/` y
+`tests/`) conservan su `.gitkeep`. No hay código de gameplay, escenas, físicas
+ni combate.

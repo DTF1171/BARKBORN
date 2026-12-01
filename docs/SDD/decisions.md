@@ -17,6 +17,7 @@ sustituya a la anterior.
 | ADR-008 | Fijar Python 3.13.17 | Aceptada | 2026-12-01 |
 | ADR-009 | Fijar Pygame 2.6.1, Pymunk 7.4.0 y cffi 2.1.1 | Aceptada | 2026-12-01 |
 | ADR-010 | Conservar directorios vacíos con `.gitkeep` | Aceptada | 2026-12-01 |
+| ADR-011 | Registrar la inicialización del repositorio Git | Aceptada | 2026-12-01 |
 
 ---
 
@@ -139,6 +140,9 @@ artefactos locales.
 - Negativas: en esta etapa no se ha inicializado el repositorio ni se han
   realizado commits; ambas acciones se harán cuando el equipo lo decida.
 
+> **Actualización:** el repositorio fue inicializado posteriormente; ver
+> ADR-011.
+
 ## ADR-008 — Fijar Python 3.13.17
 
 **Contexto:** el proyecto necesita una versión de Python con ruedas binarias de
@@ -229,6 +233,27 @@ propio: `specs/`, `src/`, `src/entities/`, `src/scenes/`, `src/systems/`,
 - Negativas: se añaden archivos marcadores que no aportan funcionalidad; se
   pueden mantener o retirar cuando la carpeta tenga contenido real.
 
+## ADR-011 — Registrar la inicialización del repositorio Git
+
+**Contexto:** ADR-007 adoptó Git y registró que el repositorio aún no se había
+inicializado. Posteriormente se creó el repositorio local en la raíz del
+proyecto.
+
+**Decisión:** registrar que el repositorio Git ya está inicializado. Esta
+entrada no cambia la decisión de usar Git; actualiza únicamente su estado de
+inicialización. No se realizan commits, cambios de rama ni configuración de
+remotos en esta etapa.
+
+**Verificación:** el directorio `.git/` existe en la raíz del proyecto
+(verificado el 2026-12-01).
+
+**Consecuencias:**
+
+- Positivas: el proyecto dispone de un repositorio local para futuras
+  operaciones de control de versiones.
+- Negativas: la creación de commits y la configuración de un remoto quedan
+  pendientes; no se ejecutan operaciones Git en esta etapa.
+
 ---
 
 ## Decisiones pendientes
@@ -236,9 +261,12 @@ propio: `specs/`, `src/`, `src/entities/`, `src/scenes/`, `src/systems/`,
 | Tema | Estado |
 | --- | --- |
 | Política de actualización de dependencias | Pendiente |
-| Resolución y modo de ventana | Pendiente |
-| Punto de entrada del juego | Pendiente |
 | Marco de pruebas (candidato: `pytest`) | Pendiente |
 | Formatos de imágenes, audio y fuentes | Pendiente |
 | Formato de los datos de niveles y configuración | Pendiente |
 | Estrategia de empaquetado y distribución | Pendiente |
+
+La resolución y el modo de ventana (800 × 450, ventana estándar) y el punto de
+entrada (`src/main.py`) quedaron resueltos por la Spec 001 — Game Window. No se
+añade un ADR específico porque la decisión está registrada en la especificación
+y en `docs/SDD/architecture.md`.

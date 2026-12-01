@@ -91,7 +91,10 @@ specs/
 
 ## 8. Estado actual
 
-- No existe todavía ninguna especificación aprobada.
-- No hay código de gameplay, ventanas de Pygame, físicas ni combate.
-- La etapa actual solo prepara la estructura y la documentación inicial.
-- El siguiente paso será redactar la primera especificación en `specs/`.
+- La Spec 001 — Game Window está implementada: existe `src/main.py` con la
+  ventana de 800 × 450, el título `BARKBORN`, el bucle a 60 FPS y el cierre
+  ordenado de Pygame.
+- Queda pendiente una prueba real de fallo de display (T-014) de esa
+  especificación.
+- No hay código de gameplay, escenas, físicas ni combate.
+- El siguiente paso será redactar la siguiente especificación en `specs/`.

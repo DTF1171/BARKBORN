@@ -15,8 +15,9 @@ antiguos gigantes.
 
 ## Requisitos para ejecutar el proyecto
 
-> El proyecto todavía no cuenta con un punto de entrada ejecutable; esta
-> sección describe lo necesario para preparar el entorno.
+> El proyecto ya incluye el arranque mínimo de Pygame en `src/main.py`
+> (Spec 001 — Game Window); esta sección describe lo necesario para preparar el
+> entorno y ejecutarlo.
 
 - **Python 3.13.17** (versión recomendada; ver compatibilidad abajo).
 - `pip` y, preferiblemente, un entorno virtual.
@@ -50,27 +51,43 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
+Ejecución del arranque actual:
+
+```bash
+python src/main.py
+```
+
+La ventana debe abrirse a 800 × 450 píxeles con el título `BARKBORN`, mostrar
+un fondo liso y cerrarse con el botón X. Las versiones exactas de Python y
+Pygame usadas en la prueba manual no quedaron registradas; la configuración
+objetivo es la fijada en `requirements.txt`.
+
 ## Estado actual del desarrollo
 
-**Etapa 0 — Estructura, documentación y configuración técnica.**
+**Estado actual — Etapa 0 completada y arranque mínimo de Pygame implementado
+(Spec 001).**
 
 - [x] Estructura de directorios.
 - [x] Documentación base (GDD y SDD).
 - [x] Versiones de Python y dependencias fijadas y documentadas.
 - [x] Directorios vacíos conservados en Git mediante `.gitkeep`.
+- [x] Ventana de Pygame y bucle principal (Spec 001 — Game Window).
+- [ ] Prueba real de fallo de display de la Spec 001 (T-014).
 - [ ] Código de gameplay.
-- [ ] Ventana de Pygame y bucle principal.
 - [ ] Física, colisiones y combate.
 - [ ] Personajes, niveles y recursos definitivos.
 
-El repositorio Git aún no se ha inicializado y no se ha realizado ningún commit.
+El repositorio Git ya fue inicializado. Esta etapa no incluye la creación de
+commits.
 
 ## Documentación
 
 - [`docs/GDD.md`](docs/GDD.md) — estructura del documento de diseño del juego.
 - [`docs/SDD/requirements.md`](docs/SDD/requirements.md) — propósito del
   desarrollo basado en especificaciones.
-- [`docs/SDD/architecture.md`](docs/SDD/architecture.md) — estructura inicial
-  y responsabilidad de cada directorio.
+- [`docs/SDD/architecture.md`](docs/SDD/architecture.md) — estructura y
+  responsabilidad de cada directorio.
 - [`docs/SDD/decisions.md`](docs/SDD/decisions.md) — registro de decisiones
   tecnológicas.
+- [`specs/001-game-window/spec.md`](specs/001-game-window/spec.md) — Spec 001:
+  ventana principal y ciclo de ejecución (implementada).
