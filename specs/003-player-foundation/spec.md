@@ -10,13 +10,13 @@
 
 ## 1. Contexto y objetivo
 
-Con la ventana de Pygame (`001`) y el sistema de escenas y portada (`002`) ya operativos, BARKBORN necesita su primera versión jugable de acción 2D tipo *run and gun* con desplazamiento lateral. Esta especificación define el núcleo jugable protagonizado por **Dahiana Ramírez** junto a su compañero canino elegible (**Apolo** o **Luna**) en un escenario de prueba completo.
+Con la ventana de Pygame (`001`) y el sistema de escenas y portada (`002`) ya operativos, BARKBORN necesita su primera versión jugable de acción 2D tipo *run and gun* con desplazamiento lateral. Esta especificación define el núcleo jugable protagonizado por **Dahiana** junto a su compañero canino elegible (**Apolo** o **Luna**) en un escenario de prueba completo.
 
 ## 2. Alcance
 
 Incluye:
 
-- **Dahiana Ramírez** como protagonista controlable: movimiento horizontal con aceleración y fricción, salto desde el suelo con gravedad, disparo con cadencia, puntos de vida, invulnerabilidad temporal tras daño y retroceso.
+- **Dahiana** como protagonista controlable: movimiento horizontal con aceleración y fricción, salto desde el suelo con gravedad, disparo con cadencia, puntos de vida, invulnerabilidad temporal tras daño y retroceso.
 - **Compañeros de apoyo no controlables**:
   - **Apolo** (husky beige y blanco): habilidad **Rastreo**, que distrae y detiene a los enemigos durante 4 s.
   - **Luna** (labrador negro con mancha blanca en el pecho): habilidad **Bloqueo**, que otorga un escudo de 6 s capaz de absorber el próximo impacto sin perder salud.

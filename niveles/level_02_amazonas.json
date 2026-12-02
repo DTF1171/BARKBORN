@@ -1,0 +1,83 @@
+{
+  "id": 2,
+  "name": "Selva Amazónica",
+  "subtitle": "Templo del Río Caquetá",
+  "biome": "amazonas",
+  "background": "assets/images/stages/stage_02_amazonas/background.png",
+  "width": 2750,
+  "height": 450,
+  "ground_top": 388,
+  "player_spawn": [120, 342],
+  "companion_spawn": [84, 362],
+  "goal_rect": [2650, 308, 48, 80],
+  "palette": {
+    "sky_top": [16, 88, 76],
+    "sky_bottom": [94, 184, 136],
+    "sun": [232, 250, 162],
+    "sun_core": [248, 255, 220],
+    "mountain_far": [38, 112, 88],
+    "mountain": [26, 84, 62],
+    "water": [22, 134, 118],
+    "water_foam": [196, 246, 228],
+    "ruin_stone": [158, 152, 126],
+    "ruin_shadow": [98, 96, 76],
+    "foliage_mid": [38, 146, 68],
+    "foliage_light": [108, 208, 82],
+    "foliage_dark": [16, 72, 36],
+    "platform_top": [86, 192, 72],
+    "platform_top_dark": [44, 128, 48],
+    "platform_body": [124, 114, 96],
+    "platform_dark": [82, 74, 62],
+    "platform_edge": [36, 30, 24]
+  },
+  "platforms": [
+    [0, 388, 820, 62],
+    [890, 388, 740, 62],
+    [1700, 388, 1050, 62],
+    [250, 302, 165, 22],
+    [490, 248, 160, 22],
+    [740, 296, 150, 22],
+    [980, 290, 175, 22],
+    [1220, 234, 165, 22],
+    [1470, 292, 160, 22],
+    [1780, 290, 180, 22],
+    [2030, 234, 175, 22],
+    [2310, 292, 200, 22]
+  ],
+  "bridges": [
+    [820, 388, 70, 18],
+    [1630, 388, 70, 18]
+  ],
+  "crates": [
+    [22, 344, 44, 44],
+    [930, 344, 44, 44],
+    [1735, 344, 44, 44]
+  ],
+  "hazards": [
+    [410, 376, 48, 12],
+    [1150, 376, 52, 12],
+    [1960, 376, 52, 12]
+  ],
+  "checkpoints": [
+    [935, 336],
+    [1740, 336]
+  ],
+  "collectibles": [
+    {"x": 330, "y": 268, "kind": "coin", "value": 50},
+    {"x": 570, "y": 214, "kind": "rapid", "value": 100},
+    {"x": 1065, "y": 256, "kind": "coin", "value": 50},
+    {"x": 1300, "y": 200, "kind": "medkit", "value": 100},
+    {"x": 1870, "y": 256, "kind": "coin", "value": 75},
+    {"x": 2115, "y": 200, "kind": "coin", "value": 75},
+    {"x": 2410, "y": 258, "kind": "coin", "value": 100}
+  ],
+  "enemies": [
+    {"x": 560, "y": 358, "patrol": 75, "kind": "stalker"},
+    {"x": 555, "y": 218, "patrol": 45, "kind": "spitter"},
+    {"x": 1060, "y": 358, "patrol": 80, "kind": "guard"},
+    {"x": 1295, "y": 204, "patrol": 45, "kind": "spitter"},
+    {"x": 1860, "y": 358, "patrol": 75, "kind": "stalker"},
+    {"x": 2110, "y": 204, "patrol": 45, "kind": "spitter"},
+    {"x": 2450, "y": 348, "patrol": 75, "kind": "colossus"}
+  ]
+}

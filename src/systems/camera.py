@@ -56,7 +56,12 @@ class Camera:
         )
 
     def visible(self, rect: pygame.Rect, margin: int = 96) -> bool:
-        """Indica si el rectángulo puede aparecer en pantalla."""
-        return rect.right >= -margin and rect.left <= (
-            self.viewport.width + margin
-        )
+        """Indica si el rectángulo puede aparecer en pantalla.
+
+        La comparación se hace en coordenadas de pantalla: restar ``self.x``
+        es imprescindible para que las plataformas y entidades de la derecha
+        del nivel no desaparezcan cuando la cámara avanza.
+        """
+        left = rect.left - self.x
+        right = rect.right - self.x
+        return right >= -margin and left <= self.viewport.width + margin

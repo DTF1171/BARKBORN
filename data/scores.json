@@ -1,0 +1,44 @@
+{
+  "records": [
+    {
+      "score": 2450,
+      "time_seconds": 94.2,
+      "level_reached": 4,
+      "companion": "APOLO",
+      "outcome": "VICTORIA",
+      "date": "2026-12-02 10:15"
+    },
+    {
+      "score": 2070,
+      "time_seconds": 93.18,
+      "level_reached": 3,
+      "companion": "APOLO",
+      "outcome": "DERROTA",
+      "date": "2026-12-02 14:29"
+    },
+    {
+      "score": 1820,
+      "time_seconds": 112.6,
+      "level_reached": 3,
+      "companion": "LUNA",
+      "outcome": "VICTORIA",
+      "date": "2026-12-02 09:40"
+    },
+    {
+      "score": 285,
+      "time_seconds": 116.87,
+      "level_reached": 4,
+      "companion": "LUNA",
+      "outcome": "DERROTA",
+      "date": "2026-12-02 11:39"
+    },
+    {
+      "score": 225,
+      "time_seconds": 64.33,
+      "level_reached": 2,
+      "companion": "APOLO",
+      "outcome": "DERROTA",
+      "date": "2026-12-02 11:36"
+    }
+  ]
+}

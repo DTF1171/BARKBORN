@@ -91,10 +91,12 @@ specs/
 
 ## 8. Estado actual
 
-- La Spec 001 — Game Window está implementada: existe `src/main.py` con la
-  ventana de 800 × 450, el título `BARKBORN`, el bucle a 60 FPS y el cierre
-  ordenado de Pygame.
-- Queda pendiente una prueba real de fallo de display (T-014) de esa
-  especificación.
-- No hay código de gameplay, escenas, físicas ni combate.
-- El siguiente paso será redactar la siguiente especificación en `specs/`.
+- Spec 001 — Game Window: implementada y verificada.
+- Spec 002 — Scene Management: escenas y transiciones integradas en el juego.
+- Spec 003 — Player Foundation: gameplay, compañeros y diez pruebas aprobadas.
+- Fase 004A — Pipeline visual: documentado; cuatro fondos de nivel integrados.
+- Spec 004B — Visual Interface Redesign: implementada con 40 pruebas totales y 17
+  capturas, fondos de escena, componentes reutilizables, selector Apolo/Luna,
+  HUD limpio y efectos visuales.
+- Las especificaciones y tareas vigentes se encuentran en `specs/`; el resultado
+  detallado de esta fase está en `docs/FASE_004B_ENTREGA.md`.

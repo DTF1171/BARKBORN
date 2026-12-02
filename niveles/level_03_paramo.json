@@ -1,0 +1,83 @@
+{
+  "id": 3,
+  "name": "Páramo Andino",
+  "subtitle": "Santuario de los Frailejones",
+  "biome": "paramo",
+  "background": "assets/images/stages/stage_03_paramo/background.png",
+  "width": 2850,
+  "height": 450,
+  "ground_top": 388,
+  "player_spawn": [120, 342],
+  "companion_spawn": [84, 362],
+  "goal_rect": [2750, 308, 48, 80],
+  "palette": {
+    "sky_top": [46, 78, 128],
+    "sky_bottom": [168, 198, 224],
+    "sun": [240, 246, 255],
+    "sun_core": [255, 255, 255],
+    "mountain_far": [84, 108, 142],
+    "mountain": [62, 82, 110],
+    "water": [72, 132, 168],
+    "water_foam": [226, 242, 252],
+    "ruin_stone": [164, 168, 176],
+    "ruin_shadow": [106, 110, 120],
+    "foliage_mid": [88, 146, 96],
+    "foliage_light": [146, 198, 124],
+    "foliage_dark": [46, 82, 58],
+    "platform_top": [118, 178, 104],
+    "platform_top_dark": [74, 122, 68],
+    "platform_body": [126, 130, 138],
+    "platform_dark": [84, 88, 96],
+    "platform_edge": [38, 40, 48]
+  },
+  "platforms": [
+    [0, 388, 820, 62],
+    [890, 388, 760, 62],
+    [1720, 388, 1130, 62],
+    [250, 300, 165, 22],
+    [490, 244, 165, 22],
+    [740, 294, 150, 22],
+    [990, 288, 180, 22],
+    [1240, 232, 170, 22],
+    [1500, 290, 165, 22],
+    [1810, 288, 180, 22],
+    [2070, 232, 175, 22],
+    [2360, 290, 210, 22]
+  ],
+  "bridges": [
+    [820, 388, 70, 18],
+    [1650, 388, 70, 18]
+  ],
+  "crates": [
+    [24, 344, 44, 44],
+    [930, 344, 44, 44],
+    [1755, 344, 44, 44]
+  ],
+  "hazards": [
+    [410, 376, 52, 12],
+    [1160, 376, 56, 12],
+    [1980, 376, 56, 12]
+  ],
+  "checkpoints": [
+    [935, 336],
+    [1765, 336]
+  ],
+  "collectibles": [
+    {"x": 330, "y": 266, "kind": "coin", "value": 50},
+    {"x": 570, "y": 210, "kind": "rapid", "value": 100},
+    {"x": 1080, "y": 254, "kind": "medkit", "value": 100},
+    {"x": 1325, "y": 198, "kind": "coin", "value": 75},
+    {"x": 1900, "y": 254, "kind": "rapid", "value": 100},
+    {"x": 2155, "y": 198, "kind": "medkit", "value": 100},
+    {"x": 2465, "y": 256, "kind": "coin", "value": 125}
+  ],
+  "enemies": [
+    {"x": 560, "y": 358, "patrol": 75, "kind": "guard"},
+    {"x": 555, "y": 214, "patrol": 45, "kind": "spitter"},
+    {"x": 1070, "y": 358, "patrol": 80, "kind": "stalker"},
+    {"x": 1315, "y": 202, "patrol": 45, "kind": "spitter"},
+    {"x": 1890, "y": 358, "patrol": 80, "kind": "guard"},
+    {"x": 2145, "y": 202, "patrol": 45, "kind": "spitter"},
+    {"x": 2520, "y": 348, "patrol": 80, "kind": "colossus"}
+  ]
+}

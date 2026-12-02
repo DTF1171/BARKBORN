@@ -1,4 +1,4 @@
-"""Interfaz común de escenas y comandos de cambio."""
+"""Interfaz común de escenas, comandos y estado de sesión."""
 
 from __future__ import annotations
 
@@ -16,6 +16,8 @@ class SceneName(Enum):
     MAIN_MENU = auto()
     HELP = auto()
     CREDITS = auto()
+    LEVEL_SELECT = auto()
+    SCORES = auto()
     GAME = auto()
 
 
@@ -40,6 +42,20 @@ class SceneCommand:
     @classmethod
     def quit(cls) -> "SceneCommand":
         return cls(SceneAction.QUIT)
+
+
+class Session:
+    """Estado compartido entre menús y partida (nivel elegido, récords)."""
+
+    def __init__(self) -> None:
+        self.start_level = 0
+        self.last_score = 0
+        self.last_time = 0.0
+        self.last_outcome = ""
+        self.best_score = 0
+
+
+SESSION = Session()
 
 
 class Scene(ABC):

@@ -7,7 +7,9 @@ import pygame
 from scenes.credits_scene import CreditsScene
 from scenes.game_scene import GameScene
 from scenes.help_scene import HelpScene
+from scenes.level_select_scene import LevelSelectScene
 from scenes.main_menu_scene import MainMenuScene
+from scenes.scores_scene import ScoresScene
 from scenes.scene import SceneName
 from scenes.scene_manager import SceneManager
 from scenes.title_scene import TitleScene
@@ -35,6 +37,8 @@ def create_scene_manager(screen: pygame.Surface) -> SceneManager:
         SceneName.MAIN_MENU: MainMenuScene(),
         SceneName.HELP: HelpScene(),
         SceneName.CREDITS: CreditsScene(),
+        SceneName.LEVEL_SELECT: LevelSelectScene(),
+        SceneName.SCORES: ScoresScene(),
         SceneName.GAME: GameScene(),
     }
     return SceneManager(scenes, SceneName.TITLE, screen.get_size())

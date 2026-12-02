@@ -1,0 +1,85 @@
+{
+  "id": 4,
+  "name": "Desierto de La Tatacoa",
+  "subtitle": "Ciudadela del Coloso Solar",
+  "biome": "tatacoa",
+  "background": "assets/images/stages/stage_04_tatacoa/background.png",
+  "width": 3000,
+  "height": 450,
+  "ground_top": 388,
+  "player_spawn": [120, 342],
+  "companion_spawn": [84, 362],
+  "goal_rect": [2890, 308, 48, 80],
+  "palette": {
+    "sky_top": [178, 72, 38],
+    "sky_bottom": [248, 178, 92],
+    "sun": [255, 236, 152],
+    "sun_core": [255, 252, 224],
+    "mountain_far": [164, 84, 52],
+    "mountain": [128, 58, 36],
+    "water": [64, 154, 168],
+    "water_foam": [216, 246, 248],
+    "ruin_stone": [204, 146, 98],
+    "ruin_shadow": [138, 88, 56],
+    "foliage_mid": [92, 152, 58],
+    "foliage_light": [156, 204, 78],
+    "foliage_dark": [48, 88, 34],
+    "platform_top": [218, 142, 72],
+    "platform_top_dark": [168, 98, 44],
+    "platform_body": [148, 88, 62],
+    "platform_dark": [102, 56, 38],
+    "platform_edge": [48, 24, 18]
+  },
+  "platforms": [
+    [0, 388, 840, 62],
+    [910, 388, 780, 62],
+    [1760, 388, 1240, 62],
+    [250, 300, 170, 22],
+    [500, 242, 165, 22],
+    [760, 294, 150, 22],
+    [1010, 288, 180, 22],
+    [1270, 232, 175, 22],
+    [1540, 290, 165, 22],
+    [1860, 288, 185, 22],
+    [2130, 232, 180, 22],
+    [2440, 290, 220, 22]
+  ],
+  "bridges": [
+    [840, 388, 70, 18],
+    [1690, 388, 70, 18]
+  ],
+  "crates": [
+    [24, 344, 44, 44],
+    [24, 300, 44, 44],
+    [950, 344, 44, 44],
+    [1795, 344, 44, 44]
+  ],
+  "hazards": [
+    [420, 376, 56, 12],
+    [1180, 376, 60, 12],
+    [2020, 376, 60, 12]
+  ],
+  "checkpoints": [
+    [955, 336],
+    [1805, 336]
+  ],
+  "collectibles": [
+    {"x": 335, "y": 266, "kind": "coin", "value": 75},
+    {"x": 580, "y": 208, "kind": "rapid", "value": 125},
+    {"x": 1100, "y": 254, "kind": "medkit", "value": 100},
+    {"x": 1355, "y": 198, "kind": "coin", "value": 100},
+    {"x": 1950, "y": 254, "kind": "rapid", "value": 125},
+    {"x": 2220, "y": 198, "kind": "medkit", "value": 100},
+    {"x": 2550, "y": 256, "kind": "coin", "value": 150}
+  ],
+  "enemies": [
+    {"x": 580, "y": 358, "patrol": 80, "kind": "guard"},
+    {"x": 575, "y": 212, "patrol": 45, "kind": "spitter"},
+    {"x": 1090, "y": 358, "patrol": 85, "kind": "guard"},
+    {"x": 1345, "y": 202, "patrol": 45, "kind": "spitter"},
+    {"x": 1940, "y": 358, "patrol": 80, "kind": "stalker"},
+    {"x": 2210, "y": 202, "patrol": 50, "kind": "spitter"},
+    {"x": 2580, "y": 348, "patrol": 85, "kind": "colossus"},
+    {"x": 2740, "y": 348, "patrol": 75, "kind": "colossus"}
+  ]
+}

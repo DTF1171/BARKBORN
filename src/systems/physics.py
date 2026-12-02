@@ -40,24 +40,44 @@ def move_body(
 
     hit_wall = False
     if velocity.x:
+        # La dirección se fija antes de resolver: al anular la velocidad dentro
+        # del bucle, las colisiones restantes deben seguir usando el signo
+        # original para no teletransportar el cuerpo al lado equivocado.
+        direction_x = 1 if velocity.x > 0 else -1
+        previous = rect.copy()
         rect.x += int(round(velocity.x * dt))
         for solid in solids:
             if not rect.colliderect(solid):
                 continue
-            if velocity.x > 0:
+            # Solo se resuelve como pared si el cuerpo ya se solapaba
+            # verticalmente antes del desplazamiento y además cruza el borde
+            # desde fuera. Sin esta comprobación, aterrizar sobre el borde de
+            # una plataforma mientras se avanza empuja al cuerpo hasta el
+            # extremo opuesto del sólido (teletransporte y caídas falsas).
+            vertically_overlapping = (
+                previous.bottom > solid.top and previous.top < solid.bottom
+            )
+            if not vertically_overlapping:
+                continue
+            if direction_x > 0:
+                if previous.right > solid.left:
+                    continue
                 rect.right = solid.left
             else:
+                if previous.left < solid.right:
+                    continue
                 rect.left = solid.right
             velocity.x = 0.0
             hit_wall = True
 
     on_ground = False
     if velocity.y:
+        direction_y = 1 if velocity.y > 0 else -1
         rect.y += int(round(velocity.y * dt))
         for solid in solids:
             if not rect.colliderect(solid):
                 continue
-            if velocity.y > 0:
+            if direction_y > 0:
                 rect.bottom = solid.top
                 on_ground = True
             else:

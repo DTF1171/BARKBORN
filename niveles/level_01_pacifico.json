@@ -1,0 +1,84 @@
+{
+  "id": 1,
+  "name": "Costa Pacífica",
+  "subtitle": "Ruinas de Bahía Solano",
+  "biome": "pacifico",
+  "background": "assets/images/stages/stage_01_costa/background.png",
+  "width": 2600,
+  "height": 450,
+  "ground_top": 388,
+  "player_spawn": [120, 342],
+  "companion_spawn": [84, 362],
+  "goal_rect": [2510, 308, 48, 80],
+  "palette": {
+    "sky_top": [18, 128, 224],
+    "sky_bottom": [132, 214, 250],
+    "sun": [255, 232, 148],
+    "sun_core": [255, 250, 214],
+    "mountain_far": [66, 152, 178],
+    "mountain": [46, 124, 118],
+    "water": [24, 158, 198],
+    "water_foam": [218, 248, 255],
+    "ruin_stone": [188, 172, 138],
+    "ruin_shadow": [126, 114, 88],
+    "foliage_mid": [54, 154, 62],
+    "foliage_light": [124, 206, 68],
+    "foliage_dark": [24, 88, 42],
+    "platform_top": [108, 196, 54],
+    "platform_top_dark": [58, 138, 38],
+    "platform_body": [146, 132, 112],
+    "platform_dark": [98, 86, 72],
+    "platform_edge": [42, 34, 28]
+  },
+  "platforms": [
+    [0, 388, 900, 62],
+    [960, 388, 700, 62],
+    [1720, 388, 880, 62],
+    [280, 300, 170, 22],
+    [520, 252, 150, 22],
+    [790, 300, 150, 22],
+    [1040, 292, 180, 22],
+    [1270, 240, 160, 22],
+    [1520, 300, 170, 22],
+    [1800, 288, 180, 22],
+    [2050, 232, 170, 22],
+    [2300, 300, 200, 22]
+  ],
+  "bridges": [
+    [900, 388, 60, 18],
+    [1660, 388, 60, 18]
+  ],
+  "crates": [
+    [18, 344, 44, 44],
+    [18, 300, 44, 44],
+    [62, 344, 44, 44],
+    [1005, 344, 44, 44],
+    [1755, 344, 44, 44]
+  ],
+  "hazards": [
+    [435, 376, 44, 12],
+    [1430, 376, 48, 12],
+    [2210, 376, 48, 12]
+  ],
+  "checkpoints": [
+    [995, 336],
+    [1745, 336]
+  ],
+  "collectibles": [
+    {"x": 220, "y": 352, "kind": "coin", "value": 25},
+    {"x": 365, "y": 266, "kind": "coin", "value": 50},
+    {"x": 595, "y": 218, "kind": "coin", "value": 50},
+    {"x": 865, "y": 266, "kind": "coin", "value": 50},
+    {"x": 1130, "y": 258, "kind": "medkit", "value": 100},
+    {"x": 1350, "y": 206, "kind": "coin", "value": 75},
+    {"x": 1890, "y": 254, "kind": "rapid", "value": 100},
+    {"x": 2135, "y": 198, "kind": "coin", "value": 100}
+  ],
+  "enemies": [
+    {"x": 620, "y": 358, "patrol": 70, "kind": "stalker"},
+    {"x": 1120, "y": 358, "patrol": 80, "kind": "stalker"},
+    {"x": 1330, "y": 210, "patrol": 40, "kind": "spitter"},
+    {"x": 1850, "y": 358, "patrol": 60, "kind": "stalker"},
+    {"x": 2120, "y": 202, "patrol": 40, "kind": "Guard"}
+  ]
+}
